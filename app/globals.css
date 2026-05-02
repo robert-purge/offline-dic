@@ -1,0 +1,10 @@
+@import '../styles/lang-english.css';
+@import '../styles/lang-assyrian.css';
+@import '../styles/lang-arabic.css';
+@import '../styles/lang-farsi.css';
+
+@font-face {
+  font-family: 'Audo';
+  src: url('/fonts/Audo4.ttf') format('truetype');
+  font-display: swap;
+}
