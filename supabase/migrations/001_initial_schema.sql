@@ -99,9 +99,7 @@ CREATE POLICY "profiles_own_insert"
   WITH CHECK (auth.uid() = id);
 
 -- Unique constraints needed for upserts
-CREATE UNIQUE INDEX entries_word_pos_unique
-  ON entries (word, part_of_speech)
-  WHERE part_of_speech IS NOT NULL;
+ALTER TABLE entries ADD CONSTRAINT entries_word_pos_unique UNIQUE (word, part_of_speech);
 ALTER TABLE translations ADD CONSTRAINT translations_entry_lang_unique UNIQUE (entry_id, language);
 
 -- Fuzzy search function (called from /api/search)
