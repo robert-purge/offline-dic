@@ -15,13 +15,12 @@ export default function WordList({ language, selectedId, onSelect, onEntriesLoad
   const [entries, setEntries] = useState([])
   const [total, setTotal]     = useState(0)
   const [page, setPage]       = useState(1)
-  const [filter, setFilter]   = useState('all')
   const [search, setSearch]   = useState('')
   const [loading, setLoading] = useState(false)
 
   const fetchEntries = useCallback(async () => {
     setLoading(true)
-    const params = new URLSearchParams({ page, limit: 50, filter, language })
+    const params = new URLSearchParams({ page, limit: 50, language })
     if (search) params.set('q', search)
     const res = await fetch(`/api/admin/entries?${params}`)
     const data = await res.json()
@@ -29,7 +28,7 @@ export default function WordList({ language, selectedId, onSelect, onEntriesLoad
     setTotal(data.total ?? 0)
     onEntriesLoaded?.(data.entries ?? [])
     setLoading(false)
-  }, [page, filter, search, language])
+  }, [page, search, language])
 
   useEffect(() => { fetchEntries() }, [fetchEntries])
 
@@ -48,17 +47,6 @@ export default function WordList({ language, selectedId, onSelect, onEntriesLoad
           value={search}
           onChange={e => { setSearch(e.target.value); setPage(1) }}
         />
-        <div className="d-flex gap-1">
-          {['all','pending','approved'].map(f => (
-            <button
-              key={f}
-              className={`btn btn-sm ${filter === f ? 'btn-dark' : 'btn-outline-secondary'}`}
-              onClick={() => { setFilter(f); setPage(1) }}
-            >
-              {f.charAt(0).toUpperCase() + f.slice(1)}
-            </button>
-          ))}
-        </div>
         <small className="text-muted">{total.toLocaleString()} entries</small>
       </div>
 
