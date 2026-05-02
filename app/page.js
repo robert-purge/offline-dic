@@ -1,66 +1,55 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+'use client'
 
-export default function Home() {
+import { useState } from 'react'
+import SearchBar from '@/components/SearchBar'
+import WordCard from '@/components/WordCard'
+
+export default function HomePage() {
+  const [results, setResults] = useState([])
+  const [loading, setLoading] = useState(false)
+  const [searched, setSearched] = useState(false)
+
+  async function handleSearch(query) {
+    if (!query.trim()) { setResults([]); setSearched(false); return }
+    setLoading(true)
+    setSearched(true)
+    try {
+      const res = await fetch(`/api/search?q=${encodeURIComponent(query)}`)
+      const data = await res.json()
+      setResults(data.results ?? [])
+    } finally {
+      setLoading(false)
+    }
+  }
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <nav className="site-nav px-4 py-3 border-bottom text-center">
+        <div className="nav-brand-title">
+          ܐܬܘܪܝܐ <span style={{ color: 'var(--color-blue)' }}>Dictionary</span>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+        <div className="nav-brand-sub">Assyrian · English · Arabic · Farsi</div>
+        <div className="nav-brand-tagline">Type in any language — we&apos;ll figure it out</div>
+      </nav>
+
+      <div className="bg-white border-bottom py-3 px-3">
+        <SearchBar onSearch={handleSearch} />
+      </div>
+
+      <main style={{ background: 'rgba(255,255,255,0.5)' }}>
+        {loading && (
+          <div className="word-placeholder">Searching...</div>
+        )}
+        {!loading && searched && results.length === 0 && (
+          <div className="word-placeholder">No results found.</div>
+        )}
+        {!loading && !searched && (
+          <div className="word-placeholder">Search for a word to see translations</div>
+        )}
+        {!loading && results.map(entry => (
+          <WordCard key={entry.id} entry={entry} />
+        ))}
       </main>
-    </div>
-  );
+    </>
+  )
 }
