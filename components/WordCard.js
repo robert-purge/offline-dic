@@ -7,8 +7,8 @@ const LANG_CONFIG = {
 export default function WordCard({ entry }) {
   const { word, definition, part_of_speech, translations = [] } = entry
 
-  function getTranslation(lang) {
-    return translations.find(t => t.language === lang)
+  function getTranslations(lang) {
+    return translations.filter(t => t.language === lang && t.translation)
   }
 
   return (
@@ -29,12 +29,16 @@ export default function WordCard({ entry }) {
         <div className="col-12 col-md-7">
           <div className="d-flex flex-column gap-2">
             {Object.entries(LANG_CONFIG).map(([lang, cfg]) => {
-              const t = getTranslation(lang)
+              const langTranslations = getTranslations(lang)
               return (
                 <div key={lang} className="p-3 bg-white border rounded-3">
                   <div className={`lang-label ${cfg.labelClass}`}>{cfg.label}</div>
-                  {t?.translation ? (
-                    <div className={cfg.textClass}>{t.translation}</div>
+                  {langTranslations.length > 0 ? (
+                    <div className="d-flex flex-column gap-1">
+                      {langTranslations.map((t, i) => (
+                        <div key={t.id ?? i} className={cfg.textClass}>{t.translation}</div>
+                      ))}
+                    </div>
                   ) : (
                     <div className="translation-missing">Not yet translated</div>
                   )}
