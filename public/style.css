@@ -1,0 +1,397 @@
+/* ============================================================
+   Assyrian Dictionary — Custom Styles
+   Edit this file to change fonts, colors, and layout.
+   ============================================================ */
+
+
+/* ── FONTS ────────────────────────────────────────────────
+   Change the font-family values below to switch fonts for
+   each language. The Audo font is a local file in /fonts/.
+   Arabic and Farsi use Amiri (loaded from Google Fonts).
+   English uses Times New Roman (built into every computer).
+   ───────────────────────────────────────────────────────── */
+
+@font-face {
+  font-family: 'Audo';
+  src: url('/fonts/Audo4.ttf') format('truetype');
+  font-display: swap;
+}
+
+.font-english {
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.font-assyrian {
+  font-family: 'Audo', serif;
+  font-size: 2.8rem;
+  line-height: 1.9;
+}
+
+.font-arabic {
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', serif;
+  font-size: 2rem;
+  line-height: 1.9;
+}
+
+.font-farsi {
+  font-family: 'Amiri', 'Tahoma', sans-serif;
+  font-size: 2rem;
+  line-height: 1.9;
+}
+
+
+/* ── COLORS ───────────────────────────────────────────────
+   Assyrian flag colors used throughout the site.
+   Change these to rebrand the entire color scheme.
+   ───────────────────────────────────────────────────────── */
+
+:root {
+  --color-blue:       #003DA5;   /* Assyrian flag blue  */
+  --color-gold:       #F7A800;   /* Assyrian flag gold  */
+  --color-red:        #D21034;   /* Assyrian flag red   */
+  --color-bg:         #f9f9f7;   /* Page background     */
+  --color-text:       #111827;   /* Main text           */
+  --color-muted:      #9ca3af;   /* Muted / hint text   */
+  --color-border:     #e5e7eb;   /* Borders             */
+}
+
+
+/* ── PAGE ─────────────────────────────────────────────────── */
+
+body {
+  background-color: var(--color-bg);
+  font-family: 'Times New Roman', Times, serif;
+}
+
+/* Flag watermark behind everything */
+.flag-watermark {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.10;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+}
+
+/* All page content sits above the watermark */
+.site-content {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* ── NAVBAR ───────────────────────────────────────────────── */
+
+.site-nav {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(4px);
+  position: relative;
+  z-index: 10;
+}
+
+.nav-brand-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.nav-brand-sub {
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-top: 1px;
+}
+
+.nav-brand-tagline {
+  font-size: 0.75rem;
+  font-style: italic;
+  color: #d1d5db;
+}
+
+
+/* ── SEARCH BAR ───────────────────────────────────────────── */
+
+.search-wrapper {
+  max-width: 672px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: 12px !important;
+  padding: 0.8rem 1.2rem;
+  font-size: 1.8rem;
+  font-family: 'Times New Roman', Times, serif;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: var(--color-blue);
+  box-shadow: 0 0 0 3px rgba(0, 61, 165, 0.10);
+}
+
+/* When dropdown is open, square off the bottom corners */
+.search-input.dropdown-open {
+  border-radius: 12px 12px 0 0 !important;
+}
+
+.search-hint {
+  font-size: 1.2rem;
+  color: var(--color-muted);
+  text-align: center;
+  margin-top: 0.4rem;
+}
+
+/* Search result dropdown */
+.search-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  z-index: 200;
+  overflow: hidden;
+}
+
+.search-dropdown-item {
+  padding: 0.8rem 1.2rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #f3f4f6;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1.7rem;
+}
+
+.search-dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.search-dropdown-item:hover {
+  background-color: #f9fafb;
+}
+
+.item-previews {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  max-width: 55%;
+}
+
+.item-preview {
+  display: block;
+  direction: rtl;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  font-size: 1.4rem;
+  line-height: 1.5;
+}
+
+
+/* ── WORD DETAIL ──────────────────────────────────────────── */
+
+.word-detail {
+  max-width: 672px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 8rem;
+}
+
+.word-headword {
+  font-size: 2.6rem;
+  font-weight: 800;
+  text-transform: capitalize;
+  color: var(--color-text);
+}
+
+.word-pos {
+  font-size: 1.3rem;
+  color: var(--color-muted);
+  margin-top: 0.1rem;
+}
+
+/* Three-color bar using flag colors */
+.flag-bar {
+  height: 3px;
+  width: 7rem;
+  background: linear-gradient(to right, var(--color-blue), var(--color-gold), var(--color-red));
+  border-radius: 2px;
+  margin: 1rem 0 1.5rem;
+}
+
+/* Small uppercase labels above each translation */
+.lang-label {
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 0.3rem;
+}
+
+.lang-label-assyrian { color: var(--color-blue); }
+.lang-label-arabic   { color: var(--color-red);  }
+.lang-label-farsi    { color: var(--color-muted); }
+
+/* Translation text colors */
+.translation-assyrian { color: var(--color-blue); }
+.translation-arabic   { color: var(--color-red);  }
+.translation-farsi    { color: var(--color-text);  }
+
+.translation-missing {
+  font-size: 1.3rem;
+  color: #d1d5db;
+  font-style: italic;
+}
+
+.variant-label {
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-muted);
+  margin-bottom: 0.5rem;
+}
+
+.variant-divider {
+  border-color: #f3f4f6;
+  margin: 1.5rem 0;
+}
+
+/* ── ON-SCREEN KEYBOARD ───────────────────────────────────── */
+
+.osk-panel {
+  background: #e5e7eb;
+  border: 1px solid var(--color-border);
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  padding: 0 0.4rem 0.6rem;
+  user-select: none;
+}
+
+/* Language tab strip */
+.osk-tabs {
+  display: flex;
+  border-bottom: 1px solid #d1d5db;
+  margin-bottom: 0.5rem;
+}
+
+.osk-tab {
+  flex: 1;
+  padding: 0.45rem 0.25rem;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: var(--color-muted);
+  font-family: inherit;
+  transition: all 0.12s;
+  white-space: nowrap;
+}
+
+.osk-tab.active {
+  color: var(--color-blue);
+  border-bottom-color: var(--color-blue);
+  font-weight: 700;
+  background: rgba(0, 61, 165, 0.04);
+}
+
+.osk-tab:hover:not(.active) {
+  color: var(--color-text);
+  background: rgba(0, 0, 0, 0.04);
+}
+
+/* Key rows */
+.kb-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.18rem;
+  margin-bottom: 0.18rem;
+}
+
+.kb-key {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 2.8rem;
+  background: white;
+  border: 1px solid #c5c7cc;
+  border-bottom: 2px solid #a8aab0;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.05rem 0.1rem;
+  transition: background 0.08s;
+}
+
+.kb-key:hover:not(:disabled) {
+  background: #eef2ff;
+  border-color: var(--color-blue);
+}
+
+.kb-key:active:not(:disabled) {
+  background: #dde8ff;
+  transform: translateY(1px);
+  border-bottom-width: 1px;
+}
+
+.kb-key.kb-wide {
+  flex: 1.5 1 0;
+  min-width: 0;
+  font-size: 1.05rem;
+  color: #374151;
+}
+
+.kb-key.kb-active {
+  background: var(--color-blue);
+  color: white;
+  border-color: var(--color-blue);
+  border-bottom-color: #002d7a;
+}
+
+
+.kb-key.kb-space {
+  flex: 1;
+  max-width: 16rem;
+}
+
+.kb-char {
+  font-size: clamp(0.85rem, 3.2vw, 1.4rem);
+  line-height: 1.2;
+  direction: rtl;
+  display: block;
+}
+
+.kb-hint {
+  font-size: 0.6rem;
+  color: #9ca3af;
+  font-family: monospace;
+}
+
+
+/* Empty state */
+.word-placeholder {
+  max-width: 672px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+  text-align: center;
+  color: #d1d5db;
+  font-size: 1.6rem;
+}
