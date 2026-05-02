@@ -98,9 +98,21 @@ CREATE POLICY "profiles_own_insert"
   ON profiles FOR INSERT
   WITH CHECK (auth.uid() = id);
 
--- Unique constraints needed for upserts
+-- Unique constraint for entry upserts (seed script)
 ALTER TABLE entries ADD CONSTRAINT entries_word_pos_unique UNIQUE (word, part_of_speech);
-ALTER TABLE translations ADD CONSTRAINT translations_entry_lang_unique UNIQUE (entry_id, language);
+
+-- Multiple translation variants allowed per (entry_id, language)
+-- source distinguishes machine-generated from human-written translations
+ALTER TABLE translations ADD COLUMN source TEXT NOT NULL DEFAULT 'human'
+  CHECK (source IN ('human', 'machine'));
+
+-- Translators and admins can delete their own translation variants
+CREATE POLICY "translations_auth_delete"
+  ON translations FOR DELETE
+  USING (
+    auth.uid() = translator_id
+    OR EXISTS (SELECT 1 FROM profiles WHERE id = auth.uid() AND role = 'admin')
+  );
 
 -- Fuzzy search function (called from /api/search)
 CREATE OR REPLACE FUNCTION search_dictionary(query TEXT, max_results INT DEFAULT 10)
