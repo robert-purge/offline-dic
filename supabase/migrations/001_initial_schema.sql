@@ -13,7 +13,6 @@ CREATE TABLE entries (
 );
 
 CREATE INDEX entries_word_trgm_idx ON entries USING gin(word gin_trgm_ops);
-CREATE INDEX entries_word_idx ON entries (word);
 
 -- Translations: one row per language per entry
 CREATE TABLE translations (
@@ -63,16 +62,27 @@ CREATE POLICY "entries_public_read"
   ON entries FOR SELECT USING (true);
 
 CREATE POLICY "translations_public_read"
-  ON translations FOR SELECT USING (true);
+  ON translations FOR SELECT
+  USING (
+    status = 'approved'
+    OR auth.uid() IS NOT NULL
+  );
 
 -- Authenticated: write translations
 CREATE POLICY "translations_auth_insert"
   ON translations FOR INSERT
-  WITH CHECK (auth.uid() IS NOT NULL);
+  WITH CHECK (
+    auth.uid() IS NOT NULL
+    AND (translator_id IS NULL OR translator_id = auth.uid())
+  );
 
 CREATE POLICY "translations_auth_update"
   ON translations FOR UPDATE
   USING (
+    auth.uid() = translator_id
+    OR EXISTS (SELECT 1 FROM profiles WHERE id = auth.uid() AND role = 'admin')
+  )
+  WITH CHECK (
     auth.uid() = translator_id
     OR EXISTS (SELECT 1 FROM profiles WHERE id = auth.uid() AND role = 'admin')
   );
@@ -84,8 +94,14 @@ CREATE POLICY "profiles_own_select"
 CREATE POLICY "profiles_own_update"
   ON profiles FOR UPDATE USING (auth.uid() = id);
 
+CREATE POLICY "profiles_own_insert"
+  ON profiles FOR INSERT
+  WITH CHECK (auth.uid() = id);
+
 -- Unique constraints needed for upserts
-ALTER TABLE entries ADD CONSTRAINT entries_word_pos_unique UNIQUE (word, part_of_speech);
+CREATE UNIQUE INDEX entries_word_pos_unique
+  ON entries (word, part_of_speech)
+  WHERE part_of_speech IS NOT NULL;
 ALTER TABLE translations ADD CONSTRAINT translations_entry_lang_unique UNIQUE (entry_id, language);
 
 -- Fuzzy search function (called from /api/search)
@@ -98,6 +114,11 @@ RETURNS TABLE (
   translations   JSONB
 ) AS $$
 BEGIN
+  IF query IS NULL OR btrim(query) = '' THEN
+    RETURN;
+  END IF;
+  query := btrim(query);
+
   RETURN QUERY
   SELECT
     e.id,
@@ -128,4 +149,6 @@ BEGIN
   ORDER BY similarity(e.word, query) DESC
   LIMIT max_results;
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql
+   SECURITY DEFINER
+   SET search_path = public, pg_catalog;
