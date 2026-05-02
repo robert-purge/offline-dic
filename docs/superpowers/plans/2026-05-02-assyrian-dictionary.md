@@ -4,9 +4,9 @@
 
 **Goal:** Build a multilingual dictionary web app with a public fuzzy-search interface and a private translator workspace, seeded with ~150k English entries from WordNet.
 
-**Architecture:** Next.js 14 (App Router, JavaScript) + Supabase (PostgreSQL with `pg_trgm` + Auth). The public `/` route is a search-first dictionary with split-card results. The `/admin` route is a two-panel workspace for translators. Styling carries over from the existing site (`style.css`, Audo font, Bootstrap 5).
+**Architecture:** Next.js 16 (App Router, JavaScript) + Supabase (PostgreSQL with `pg_trgm` + Auth). The public `/` route is a search-first dictionary with split-card results. The `/admin` route is a two-panel workspace for translators. Styling carries over from the existing site (`style.css`, Audo font, Bootstrap 5).
 
-**Tech Stack:** Next.js 14 (JS), Supabase JS v2 (`@supabase/supabase-js`, `@supabase/ssr`), Bootstrap 5.3 (CDN), `node-wordnet` + `wordnet-db` (seed), Jest + `@testing-library/react` (tests)
+**Tech Stack:** Next.js 16 (JS), Supabase JS v2 (`@supabase/supabase-js`, `@supabase/ssr`), Bootstrap 5.3 (CDN), `node-wordnet` + `wordnet-db` (seed), Jest + `@testing-library/react` (tests)
 
 ---
 
