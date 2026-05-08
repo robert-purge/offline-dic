@@ -1,7 +1,36 @@
+'use client'
+
+import { useRef } from 'react'
+
 const LANG_CONFIG = {
   assyrian: { label: 'Assyrian', labelClass: 'lang-label-assyrian', textClass: 'font-assyrian translation-assyrian' },
   arabic:   { label: 'Arabic',   labelClass: 'lang-label-arabic',   textClass: 'font-arabic translation-arabic' },
   farsi:    { label: 'Farsi',    labelClass: 'lang-label-farsi',     textClass: 'font-farsi translation-farsi' },
+}
+
+function AudioButton({ url }) {
+  const audioRef = useRef(null)
+
+  function handlePlay() {
+    if (!audioRef.current) return
+    audioRef.current.currentTime = 0
+    audioRef.current.play().catch(() => {})
+  }
+
+  return (
+    <>
+      <audio ref={audioRef} src={url} preload="none" />
+      <button
+        onClick={handlePlay}
+        title="Play pronunciation"
+        style={{
+          background: 'none', border: 'none', cursor: 'pointer',
+          padding: '0 4px', fontSize: '0.9rem', opacity: 0.7,
+          lineHeight: 1,
+        }}
+      >▶</button>
+    </>
+  )
 }
 
 export default function WordCard({ entry }) {
@@ -34,9 +63,19 @@ export default function WordCard({ entry }) {
                 <div key={lang} className="p-3 bg-white border rounded-3">
                   <div className={`lang-label ${cfg.labelClass}`}>{cfg.label}</div>
                   {langTranslations.length > 0 ? (
-                    <div className="d-flex flex-column gap-1">
+                    <div className="d-flex flex-column gap-2">
                       {langTranslations.map((t, i) => (
-                        <div key={t.id ?? i} className={cfg.textClass}>{t.translation}</div>
+                        <div key={t.id ?? i}>
+                          <div className="d-flex align-items-center gap-1">
+                            <span className={cfg.textClass}>{t.translation}</span>
+                            {t.audio_url && <AudioButton url={t.audio_url} />}
+                          </div>
+                          {t.phonetic && (
+                            <div style={{ fontSize: '0.8rem', color: 'var(--color-muted)', fontFamily: 'monospace' }}>
+                              {t.phonetic}
+                            </div>
+                          )}
+                        </div>
                       ))}
                     </div>
                   ) : (
