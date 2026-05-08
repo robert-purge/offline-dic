@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 
 const LANG_CONFIG = {
   assyrian: { label: 'Assyrian', labelClass: 'lang-label-assyrian', textClass: 'font-assyrian translation-assyrian' },
@@ -8,11 +9,14 @@ const LANG_CONFIG = {
 }
 
 function AudioButton({ url }) {
+  const [available, setAvailable] = useState(true)
+
+  if (!available) return null
+
   function handlePlay() {
     const audio = new Audio(url)
-    audio.onerror = (e) => console.warn('Audio load error:', e, url)
-    audio.oncanplay = () => console.log('Audio ready, playing:', url)
-    audio.play().then(() => console.log('Playing')).catch(err => console.warn('Play rejected:', err))
+    audio.onerror = () => setAvailable(false)
+    audio.play().catch(() => setAvailable(false))
   }
 
   return (
