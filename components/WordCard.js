@@ -12,14 +12,17 @@ function AudioButton({ url }) {
   const audioRef = useRef(null)
 
   function handlePlay() {
-    if (!audioRef.current) return
-    audioRef.current.currentTime = 0
-    audioRef.current.play().catch(() => {})
+    const audio = audioRef.current
+    if (!audio) return
+    audio.currentTime = 0
+    audio.play().catch(err => console.warn('Audio play failed:', err, url))
   }
 
   return (
     <>
-      <audio ref={audioRef} src={url} preload="none" />
+      <audio ref={audioRef} preload="none">
+        <source src={url} type="audio/mpeg" />
+      </audio>
       <button
         onClick={handlePlay}
         title="Play pronunciation"
