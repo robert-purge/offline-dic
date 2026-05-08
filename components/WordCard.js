@@ -1,6 +1,5 @@
 'use client'
 
-import { useRef } from 'react'
 
 const LANG_CONFIG = {
   assyrian: { label: 'Assyrian', labelClass: 'lang-label-assyrian', textClass: 'font-assyrian translation-assyrian' },
@@ -9,30 +8,23 @@ const LANG_CONFIG = {
 }
 
 function AudioButton({ url }) {
-  const audioRef = useRef(null)
-
   function handlePlay() {
-    const audio = audioRef.current
-    if (!audio) return
-    audio.currentTime = 0
-    audio.play().catch(err => console.warn('Audio play failed:', err, url))
+    const audio = new Audio(url)
+    audio.onerror = (e) => console.warn('Audio load error:', e, url)
+    audio.oncanplay = () => console.log('Audio ready, playing:', url)
+    audio.play().then(() => console.log('Playing')).catch(err => console.warn('Play rejected:', err))
   }
 
   return (
-    <>
-      <audio ref={audioRef} preload="none">
-        <source src={url} type="audio/mpeg" />
-      </audio>
-      <button
-        onClick={handlePlay}
-        title="Play pronunciation"
-        style={{
-          background: 'none', border: 'none', cursor: 'pointer',
-          padding: '0 4px', fontSize: '0.9rem', opacity: 0.7,
-          lineHeight: 1,
-        }}
-      >▶</button>
-    </>
+    <button
+      onClick={handlePlay}
+      title="Play pronunciation"
+      style={{
+        background: 'none', border: 'none', cursor: 'pointer',
+        padding: '0 4px', fontSize: '0.9rem', opacity: 0.7,
+        lineHeight: 1,
+      }}
+    >▶</button>
   )
 }
 
